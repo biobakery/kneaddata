@@ -435,6 +435,11 @@ def setup_logging(args):
     message="Output files will be written to: " + args.output_dir
     logger.info(message)
     
+    # write the resolved reference database indexes to the log
+    if args.reference_db:
+        message="Reference databases: " + " ".join(args.reference_db)
+        logger.info(message)
+    
     # write out all of the argument settings
     message="Running with the following arguments: \n"
     for key,value in vars(args).items():

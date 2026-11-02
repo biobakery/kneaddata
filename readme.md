@@ -91,38 +91,33 @@ Option 2: Development Version
 
 ### Download the database ###
 
-It is recommended that you download the human ([Homo_sapiens_hg39_T2T_Bowtie2_v0.2.tar.gz](https://huttenhower.sph.harvard.edu/kneadData_databases/Homo_sapiens_hg39_T2T_Bowtie2_v0.2.tar.gz) - [source](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_009914755.4/) ) reference database (approx. size = 4.4 GB uncompressed). However, this step is not required if you are using your own custom reference database or if you will not be running with a reference database.
+It is recommended that you download the human genome reference database (`human_genome bowtie2`, hg38 + decoys). However, this step is not required if you are using your own custom reference database or if you will not be running with a reference database.
 
-* `` $ kneaddata_database --download human_genome bowtie2 $DIR ``
-* When running this command, $DIR should be replaced with the full path to the directory you have selected to store the database.
+Download a database with the following command, replacing `$DIR` with the full path to the directory you have selected to store the database:
 
-If you are running with bmtagger instead of bowtie2, then download the bmtagger database instead of the bowtie2 database with the following command.
+* `` $ kneaddata_database --download <database> <build> $DIR ``
+* To list the databases available through `kneaddata_database`, run `` $ kneaddata_database --available ``
 
-* `` $ kneaddata_database --download human_genome bmtagger $DIR ``
-* When running this command, $DIR should be replaced with the full path to the directory you have selected to store the database.
+| Database | Build | Description | Approx. size (uncompressed) | Download command |
+|----------|-------|-------------|-----------------------------|------------------|
+| human_genome (**recommended**) | bowtie2 | Human hg38 + decoys: [GRCh38.p14](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000001405.40/) + [hs38d1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_000786075.2/) + hs37d5 (Broad Institute decoys) ([Homo_sapiens_hg38_decoys_Bowtie2_v0.1.tar.gz](https://huttenhower.sph.harvard.edu/kneadData_databases/Homo_sapiens_hg38_decoys_Bowtie2_v0.1.tar.gz)) | 4.2 GB | `kneaddata_database --download human_genome bowtie2 $DIR` |
+| human_genome | bmtagger | Human genome for BMTagger (use instead of the bowtie2 build if running with `--run-bmtagger`) ([Homo_sapiens_BMTagger_v0.1.tar.gz](https://huttenhower.sph.harvard.edu/kneadData_databases/Homo_sapiens_BMTagger_v0.1.tar.gz)) | 25 GB | `kneaddata_database --download human_genome bmtagger $DIR` |
+| human T2T | bowtie2 | Human hg39 T2T-CHM13v2.0 ([GCA_009914755.4](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_009914755.4/)) ([Homo_sapiens_hg39_T2T_Bowtie2_v0.2.tar.gz](https://huttenhower.sph.harvard.edu/kneadData_databases/Homo_sapiens_hg39_T2T_Bowtie2_v0.2.tar.gz)) | 4.1 GB | see [manual download](#manual-download) |
+| human_transcriptome | bowtie2 | Human hg38 transcriptome (refMrna) ([Homo_sapiens_hg38_transcriptome_Bowtie2_v0.1.tar.gz](https://huttenhower.sph.harvard.edu/kneadData_databases/Homo_sapiens_hg38_transcriptome_Bowtie2_v0.1.tar.gz)) | 0.2 GB | `kneaddata_database --download human_transcriptome bowtie2 $DIR` |
+| ribosomal_RNA | bowtie2 | SILVA 128 LSUParc + SSUParc ribosomal RNA ([SILVA_128_LSUParc_SSUParc_ribosomal_RNA_v0.2.tar.gz](https://huttenhower.sph.harvard.edu/kneadData_databases/SILVA_128_LSUParc_SSUParc_ribosomal_RNA_v0.2.tar.gz)) | 12 GB | `kneaddata_database --download ribosomal_RNA bowtie2 $DIR` |
+| mouse_C57BL | bowtie2 | Mouse C57BL/6NJ ([mouse_C57BL_6NJ_Bowtie2_v0.1.tar.gz](https://huttenhower.sph.harvard.edu/kneadData_databases/mouse_C57BL_6NJ_Bowtie2_v0.1.tar.gz)) | 3.1 GB | `kneaddata_database --download mouse_C57BL bowtie2 $DIR` |
+| dog_genome | bowtie2 | Dog, German Shepherd assembly [UU_Cfam_GSD_1.0 (GCF_011100685.1)](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_011100685.1/), assembled chromosomes and unplaced scaffolds ([GCF_011100685.1_UU_Cfam_GSD_1.0_genomic.tar.gz](https://huttenhower.sph.harvard.edu/kneadData_databases/GCF_011100685.1_UU_Cfam_GSD_1.0_genomic.tar.gz)) | 3.3 GB | `kneaddata_database --download dog_genome bowtie2 $DIR` |
+| dog (domestic) | bowtie2 | Dog, domestic dog assembly [ROS_Cfam_1.0 (GCF_014441545.1)](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/014/441/545/GCF_014441545.1_ROS_Cfam_1.0/GCF_014441545.1_ROS_Cfam_1.0_genomic.fna.gz), assembled chromosomes and unplaced scaffolds ([dog_genome.tar.gz](https://huttenhower.sph.harvard.edu/kneadData_databases/dog_genome.tar.gz)) | 5.4 GB | see [manual download](#manual-download) |
+| cat_genome | bowtie2 | Cat, [Felis catus (GCF_018350175.1)](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_018350175.1/), assembled chromosomes and unplaced scaffolds ([cat_genome_v0.1.tar.gz](https://huttenhower.sph.harvard.edu/kneadData_databases/cat_genome_v0.1.tar.gz)) | 5.5 GB | `kneaddata_database --download cat_genome bowtie2 $DIR` |
 
-The human transcriptome (hg38) reference database is also available for download (approx. size = 254 MB).
+#### Manual download ####
 
-* `` $ kneaddata_database --download human_transcriptome bowtie2 $DIR ``
+Databases that are not available through `kneaddata_database` can be downloaded and extracted directly:
 
-The SILVA Ribosomal RNA reference database is also available for download (approx. size = 11 GB).
+* Human T2T: `` $ wget https://huttenhower.sph.harvard.edu/kneadData_databases/Homo_sapiens_hg39_T2T_Bowtie2_v0.2.tar.gz && tar xzf Homo_sapiens_hg39_T2T_Bowtie2_v0.2.tar.gz -C $DIR ``
+* Dog (domestic): `` $ wget https://huttenhower.sph.harvard.edu/kneadData_databases/dog_genome.tar.gz && tar xzf dog_genome.tar.gz -C $DIR ``
 
-* `` $ kneaddata_database --download ribosomal_RNA bowtie2 $DIR ``
-
-The mouse (C57BL) reference database is also available for download (approx. size = 3 GB).
-
-* `` $ kneaddata_database --download mouse_C57BL bowtie2 $DIR ``
-
-The dog reference database (German Shepherd dog assembly) is also available for download (approximate size = ~2.5 Gb). This database is based on the genomic DNA sequences for the [Canis lupus familiaris assembly version UU_Cfam_GSD_1.0 (accession GCF_011100685.1)](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_011100685.1/). This file includes the nucleotide sequences of the assembled chromosomes and unplaced scaffolds.
-* `` $ kneaddata_database --download dog_genome bowtie2 $DIR ``
-
-The dog reference database (domestic dog) is also available for download (approx. size = 1.4 GB). This database is based on the genomic DNA sequences for the [Canis familiaris (domestic dog) assembly version ROS_Cfam_1.0.](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/014/441/545/GCF_014441545.1_ROS_Cfam_1.0/GCF_014441545.1_ROS_Cfam_1.0_genomic.fna.gz) This file includes the nucleotide sequences of the assembled chromosomes and unplaced scaffolds.  
-* `` $ wget https://huttenhower.sph.harvard.edu/kneadData_databases/dog_genome.tar.gz ``
-
-
-The cat reference database is available for download (approx. size = 3.7 GB). This database is based on the genomic DNA sequences for the [Felis catus (domestic cat)](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_018350175.1/) This link includes the nucleotide sequences of the assembled chromosomes and unplaced scaffolds.  
-
-* `` $ kneaddata_database --download cat_genome bowtie2 $DIR ``
+Any `kneaddata_database` tarball you have already downloaded can also be installed with `` $ kneaddata_database --download <database> <build> $DIR --database-location /path/to/<file>.tar.gz ``. The file name must match the one listed above for that database.
 
 
 ## Create a Custom Database ##
@@ -163,7 +158,7 @@ provided when running KneadData.
 
 To download the indexed human reference database, run the following command:
 
-* `` $ kneaddata_database --download human bowtie2 $DIR ``
+* `` $ kneaddata_database --download human_genome bowtie2 $DIR ``
 * When running this command, $DIR should be replaced with the full path to the directory you have selected to store the database.
 
 ### Creating a Bowtie2 Database #####
