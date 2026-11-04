@@ -524,7 +524,7 @@ bowtie2 arguments:
                         [ DEFAULT : $PATH ]
   --bowtie2-options BOWTIE2_OPTIONS
                         options for bowtie2
-                        [ DEFAULT : --very-sensitive ]
+                        [ DEFAULT : --very-sensitive-local ]
 
 bmtagger arguments:
   --bmtagger BMTAGGER_PATH
