@@ -5,7 +5,7 @@
 * Changed the default human_genome bowtie2 database to hg38 + decoys (GRCh38.p14 + hs38d1 + hs37d5)
 * Readme lists all available databases with their download commands
 * Log the resolved reference database paths at INFO level
-* Updated hg39 T2T Human genome reference database to v0.2 (T2T-CHM13v2.0, [GCA_009914755.4](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_009914755.4/))
+* Updated hg39 T2T Human genome reference database to v2.0 (T2T-CHM13v2.0, [GCA_009914755.4](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_009914755.4/))
 
 ## v0.12.4 11-25-2025
 * Added German Shephard Dog Reference DB

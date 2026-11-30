@@ -102,7 +102,7 @@ Download a database with the following command, replacing `$DIR` with the full p
 |----------|-------|-------------|-----------------------------|------------------|
 | human_genome (**recommended**) | bowtie2 | Human hg38 + decoys: [GRCh38.p14](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000001405.40/) + [hs38d1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_000786075.2/) + hs37d5 (Broad Institute decoys) ([Homo_sapiens_hg38_decoys_Bowtie2_v0.1.tar.gz](https://huttenhower.sph.harvard.edu/kneadData_databases/Homo_sapiens_hg38_decoys_Bowtie2_v0.1.tar.gz)) | 4.2 GB | `kneaddata_database --download human_genome bowtie2 $DIR` |
 | human_genome | bmtagger | Human genome for BMTagger (use instead of the bowtie2 build if running with `--run-bmtagger`) ([Homo_sapiens_BMTagger_v0.1.tar.gz](https://huttenhower.sph.harvard.edu/kneadData_databases/Homo_sapiens_BMTagger_v0.1.tar.gz)) | 25 GB | `kneaddata_database --download human_genome bmtagger $DIR` |
-| human T2T | bowtie2 | Human hg39 T2T-CHM13v2.0 ([GCA_009914755.4](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_009914755.4/)) ([Homo_sapiens_hg39_T2T_Bowtie2_v0.2.tar.gz](https://huttenhower.sph.harvard.edu/kneadData_databases/Homo_sapiens_hg39_T2T_Bowtie2_v0.2.tar.gz)) | 4.1 GB | see [manual download](#manual-download) |
+| human T2T | bowtie2 | Human hg39 T2T-CHM13v2.0 ([GCA_009914755.4](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_009914755.4/)) ([Homo_sapiens_hg39_T2T_Bowtie2_v2.0.tar.gz](https://huttenhower.sph.harvard.edu/kneadData_databases/Homo_sapiens_hg39_T2T_Bowtie2_v2.0.tar.gz)) | 4.1 GB | see [manual download](#manual-download) |
 | human_transcriptome | bowtie2 | Human hg38 transcriptome (refMrna) ([Homo_sapiens_hg38_transcriptome_Bowtie2_v0.1.tar.gz](https://huttenhower.sph.harvard.edu/kneadData_databases/Homo_sapiens_hg38_transcriptome_Bowtie2_v0.1.tar.gz)) | 0.2 GB | `kneaddata_database --download human_transcriptome bowtie2 $DIR` |
 | ribosomal_RNA | bowtie2 | SILVA 128 LSUParc + SSUParc ribosomal RNA ([SILVA_128_LSUParc_SSUParc_ribosomal_RNA_v0.2.tar.gz](https://huttenhower.sph.harvard.edu/kneadData_databases/SILVA_128_LSUParc_SSUParc_ribosomal_RNA_v0.2.tar.gz)) | 12 GB | `kneaddata_database --download ribosomal_RNA bowtie2 $DIR` |
 | mouse_C57BL | bowtie2 | Mouse C57BL/6NJ ([mouse_C57BL_6NJ_Bowtie2_v0.1.tar.gz](https://huttenhower.sph.harvard.edu/kneadData_databases/mouse_C57BL_6NJ_Bowtie2_v0.1.tar.gz)) | 3.1 GB | `kneaddata_database --download mouse_C57BL bowtie2 $DIR` |
@@ -114,7 +114,7 @@ Download a database with the following command, replacing `$DIR` with the full p
 
 Databases that are not available through `kneaddata_database` can be downloaded and extracted directly:
 
-* Human T2T: `` $ wget https://huttenhower.sph.harvard.edu/kneadData_databases/Homo_sapiens_hg39_T2T_Bowtie2_v0.2.tar.gz && tar xzf Homo_sapiens_hg39_T2T_Bowtie2_v0.2.tar.gz -C $DIR ``
+* Human T2T: `` $ wget https://huttenhower.sph.harvard.edu/kneadData_databases/Homo_sapiens_hg39_T2T_Bowtie2_v2.0.tar.gz && tar xzf Homo_sapiens_hg39_T2T_Bowtie2_v2.0.tar.gz -C $DIR ``
 * Dog (domestic): `` $ wget https://huttenhower.sph.harvard.edu/kneadData_databases/dog_genome.tar.gz && tar xzf dog_genome.tar.gz -C $DIR ``
 
 Any `kneaddata_database` tarball you have already downloaded can also be installed with `` $ kneaddata_database --download <database> <build> $DIR --database-location /path/to/<file>.tar.gz ``. The file name must match the one listed above for that database.
