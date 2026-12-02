@@ -383,6 +383,24 @@ Kneaddata will use **"NexteraPE"** adapters provided by trimomatic to trim the a
 The other available options are: `["NexteraPE", "TruSeq2", "TruSeq3","none"]`. Based on the source of the sequencer and the FASTQC report, it is **highly reccommended**
 to choose the correct sequencer source to ensure the removal of adapter contents by Kneaddata. 
 
+KneadData uses paired-end mode when two input files are given and single-end mode otherwise. The adapter file it uses depends on that mode and on `--sequencer-source`:
+
+| `--sequencer-source` | Single-end input | Paired-end input |
+|---|---|---|
+| `NexteraPE` (default) | `NexteraPE-PE.fa` | `NexteraPE-PE.fa` |
+| `TruSeq2` | `TruSeq2-SE.fa` | `TruSeq2-PE.fa` |
+| `TruSeq3` | `TruSeq3-SE.fa` | `TruSeq3-PE.fa` |
+| `none` | no adapter trimming | no adapter trimming |
+
+###### Note: Nextera adapters for single-end and paired-end data
+Trimmomatic provides only one Nextera adapter file, `NexteraPE-PE.fa`, and there is no Nextera single-end file. Despite the "PE" in its name, this file works for both single-end and paired-end data:
+* The `PrefixNX/1` and `PrefixNX/2` pair is used only in Trimmomatic's paired-end "palindrome" mode and is ignored for single-end reads.
+* The other sequences (`Trans1`, `Trans2` and their reverse complements `Trans1_rc`, `Trans2_rc`) are the Nextera adapters themselves. Their names do not end in `/1` or `/2`, so Trimmomatic uses them in "simple" mode, which applies to single-end reads as well (see "The Adapter Fasta" in the [Trimmomatic manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf)).
+
+So Nextera single-end data is trimmed correctly with the default setting. Keep in mind:
+* In single-end mode, Trimmomatic needs roughly 17 bases of adapter at the end of a read to detect it. Shorter adapter fragments may be left in. Paired-end palindrome mode can detect read-through as short as 8 bases.
+* `NexteraPE-PE.fa` contains only Nextera sequences. If your library was prepared with TruSeq adapters (single-end or paired-end), set `--sequencer-source TruSeq2` or `--sequencer-source TruSeq3`. With the default setting, TruSeq adapters will **not** be removed.
+
 ###### Example: Trimmming adapter sequence using **TruSeq3** sequencer adapters in the workflow: 
 ```
 kneaddata --unpaired demo.fastq -db demo_db -o kneaddata_output --sequencer-source TruSeq3 --fastqc FastQC
